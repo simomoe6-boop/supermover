@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SuperMover Woche 1</title>
+<meta name="theme-color" content="#050507">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="SuperMover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="claude:search" content="Ein Trainingsplan für eine Woche im Stil eines Bodyweight-Programms: vier Einheiten (Push, Legs, Pull, Full Body) mit animierten Strichfiguren für jede Übung. Man tippt die erledigten Sätze ab, ein 60-Sekunden-Pausentimer läuft mit. Schwarzer Grund mit Wireframe-Raster, breite Techno-Schrift, helle Schrift.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050507;--ink:#f3f4f6;--dim:#a7abb5;--line:#2a2d35;--card:#0d0e12;--ac:#8cc8ff;--ok:#7be0a8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{font-family:Orbitron,Inter,sans-serif;font-weight:800;line-height:1.05;margin:0;letter-spacing:.02em}
+h1{font-size:clamp(30px,7vw,52px)}
+h2{font-size:clamp(22px,4.5vw,32px)}
+h3{font-size:18px;font-weight:600}
+a{color:var(--ac)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px,env(safe-area-inset-right,0px)) clamp(24px,4vw,56px) max(5vw,16px,env(safe-area-inset-left,0px))}
+.band.hero{padding-top:max(clamp(24px,4vw,56px),calc(env(safe-area-inset-top,0px) + 16px))}
+.wrap{max-width:900px;margin:0 auto}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero svg.grid{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero .wrap{position:relative}
+.kick{color:var(--dim);font-size:15px;margin:10px 0 22px}
+.next{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:rgba(13,14,18,.86);border:1px solid #3a3e48;border-radius:14px;padding:16px 18px}
+.next b{font-family:Orbitron,sans-serif;font-size:clamp(24px,5vw,34px);display:block;line-height:1.1}
+.next span{color:var(--dim)}
+.next button{margin-left:auto}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.rules div{border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(5,5,7,.8)}
+.rules b{font-family:Orbitron,sans-serif;font-size:clamp(18px,4vw,24px);display:block}
+.rules span{color:var(--dim);font-size:14px}
+.week{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.day{border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.day small{display:block;color:var(--dim);font-size:13px}
+.day b{display:block;font-size:14px;margin-top:2px}
+.day.rest{cursor:default;opacity:.55}
+.day.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}
+@media(max-width:620px){.week{grid-template-columns:repeat(4,minmax(0,1fr))}.rules{grid-template-columns:1fr}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+button{font:600 16px Inter,sans-serif;color:var(--ink);background:#16181e;border:1px solid #3a3e48;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#050507;border-color:var(--ink)}
+.shead{margin:18px 0 6px}
+.meta{color:var(--dim);margin:6px 0 0}
+.note{border-left:3px solid var(--ac);padding:4px 0 4px 12px;color:#d9dce2;margin:14px 0 0;font-size:15px}
+.step{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;border-top:1px solid var(--line);padding:18px 0}
+.step svg{width:150px;height:150px;background:#0b0c10;border:1px solid var(--line);border-radius:12px;display:block}
+.step .no{color:var(--dim);font-size:14px}
+.step h3{margin:2px 0 4px}
+.dose{font-weight:700;color:var(--ac);margin:0 0 6px}
+.step ul{margin:0 0 10px;padding-left:18px;color:#dde0e6}
+.step li{margin:2px 0}
+.sets{display:flex;gap:8px;flex-wrap:wrap}
+.sets button.done{background:#173322;border-color:var(--ok);color:var(--ok)}
+@media(max-width:520px){.step{grid-template-columns:1fr}.step svg{width:100%;height:auto;max-height:240px}}
+.lm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.lm div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+.lm b{display:block}
+.lm span{color:var(--dim);font-size:14px}
+@media(max-width:520px){.lm{grid-template-columns:1fr}}
+.timer{position:fixed;left:0;right:0;bottom:0;background:#0d0e12;border-top:1px solid #3a3e48;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:14px;transform:translateY(110%);transition:transform .25s}
+.timer.show{transform:none}
+.timer b{font-family:Orbitron,sans-serif;font-size:30px;min-width:3.2ch}
+.timer .bar{flex:1;height:6px;background:#22252c;border-radius:3px;overflow:hidden}
+.timer .bar i{display:block;height:100%;background:var(--ac);width:100%}
+.timer.over b{color:var(--ok)}
+footer{color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+footer p{margin:6px 0}
+@media(prefers-reduced-motion:reduce){.timer{transition:none}}
+</style>
+</head>
+<body>
+<header class="band hero">
+<svg class="grid" id="grid" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"></svg>
+<div class="wrap">
+<h1>SuperMover<br>Woche 1</h1>
+<p class="kick">Kennenlernen · Mi 16.12. bis Mi 23.12. · Evolution Level 2, auf deine vier Tage verteilt</p>
+<div class="next" id="next"></div>
+<div class="rules">
+<div><b>2 Sätze</b><span>pro Übung, nicht mehr</span></div>
+<div><b>60 s Pause</b><span>zwischen allen Sätzen</span></div>
+<div><b>3–4 in Reserve</b><span>Satz endet, wenn noch 3–4 Wdh. gingen</span></div>
+</div>
+</div>
+</header>
+
+<main class="band">
+<div class="wrap">
+<h2>Der Zyklus</h2>
+<p class="meta">Tippe auf einen Trainingstag.</p>
+<div class="week" id="week" style="margin-top:12px"></div>
+
+<div class="tabs" id="tabs" role="group" aria-label="Einheit wählen"></div>
+<section id="session"></section>
+</div>
+</main>
+
+<footer class="band">
+<div class="wrap">
+<p>Woche 1 geht nur ums Kennenlernen: Technik vor Zahl. Merk dir die Wiederholungen. Nächste Woche kommen 1–2 pro Satz dazu.</p>
+<p>Zieht es im Ellbogen, Handgelenk oder in der Schulter, beende die Übung. Abgehakte Sätze bleiben nur auf diesem Gerät gespeichert.</p>
+<p>Videos zu jeder Übung im Kurs: <a href="https://www.thebioneer.com/course/supermover-superfunctional-training-evo/">SuperFunctional 3: SUPERMOVER</a>, Abschnitt „Evolution – Core Moves“ und „Video Tutorials – Liquid Motion“.</p>
+<p>Plan von Claude vorgeschlagen, Woche 1 (15.12.). Quelle der Übungen: SUPERMOVER: Evolution (Adam Sinicki, The Bioneer).</p>
+</div>
+</footer>
+
+<div class="timer" id="timer" role="status" aria-live="polite">
+<b id="tnum">60</b><div class="bar"><i id="tbar"></i></div><span id="tlbl">Pause</span><button id="tstop" type="button">Schließen</button>
+</div>
+
+<script>
+{
+/* ---------- Strichfigur ---------- */
+const LEN={t:38,leg:30,arm:21,neck:11};
+const R=Math.PI/180;
+const dir=a=>[Math.sin(a*R),-Math.cos(a*R)];
+const add=(p,v,s=1)=>[p[0]+v[0]*s,p[1]+v[1]*s];
+function ik(p,q,l,pole){
+  let dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy)||1e-6;
+  if(d>2*l){const s=2*l/d;dx*=s;dy*=s;d=2*l;q=[p[0]+dx,p[1]+dy]}
+  let nx=-dy/d,ny=dx/d;
+  if(nx*pole[0]+ny*pole[1]<0){nx=-nx;ny=-ny}
+  const h=Math.sqrt(Math.max(0,l*l-d*d/4));
+  return [[p[0]+dx/2+nx*h,p[1]+dy/2+ny*h],q];
+}
+const lerp=(a,b,u)=>typeof a==='number'?a+(b-a)*u:a.map((x,i)=>x+(b[i]-x)*u);
+const ease=u=>u<.5?2*u*u:1-((-2*u+2)**2)/2;
+
+const BAR='#8a8f9b';
+const P={
+ dip:`<line x1="56" y1="56" x2="114" y2="56" stroke="${BAR}" stroke-width="3"/><line x1="60" y1="56" x2="60" y2="128" stroke="${BAR}" stroke-width="2"/><line x1="110" y1="56" x2="110" y2="128" stroke="${BAR}" stroke-width="2"/>`,
+ pull:`<line x1="58" y1="-22" x2="112" y2="-22" stroke="${BAR}" stroke-width="4"/>`,
+ low:`<line x1="96" y1="62" x2="132" y2="62" stroke="${BAR}" stroke-width="3"/><line x1="128" y1="62" x2="128" y2="128" stroke="${BAR}" stroke-width="2"/>`,
+ bench:`<rect x="48" y="99" width="70" height="6" rx="2" fill="${BAR}"/><line x1="54" y1="105" x2="54" y2="128" stroke="${BAR}" stroke-width="2"/><line x1="112" y1="105" x2="112" y2="128" stroke="${BAR}" stroke-width="2"/>`
+};
+const SIDE={k1:[1,0],k2:[1,0],e1:[-1,1],e2:[-1,1]};
+const stand={hip:[80,68],t:0,f1:[84,128],f2:[80,128],h1:[83,71],h2:[80,71]};
+const S=o=>Object.assign({},stand,o);
+
+const EX={
+ rope:{v:'front',d:330,poles:{k1:[1,0],k2:[-1,0],e1:[1,1],e2:[-1,1]},rope:1,k:[
+   {hip:[80,68],t:0,f1:[87,128],f2:[73,128],h1:[104,66],h2:[56,66],rp:[80,192]},
+   {hip:[80,61],t:0,f1:[87,121],f2:[73,121],h1:[104,59],h2:[56,59],rp:[80,-106]}]},
+ wrist:{v:'side',d:1300,poles:{k1:[0,1],k2:[0,1],e1:[-1,0],e2:[-1,0]},k:[
+   {hip:[62,98],t:80,f1:[35,128],f2:[33,128],h1:[100,128],h2:[98,128],fr1:180,fr2:180},
+   {hip:[53,100],t:70,f1:[35,128],f2:[33,128],h1:[100,128],h2:[98,128],fr1:180,fr2:180}]},
+ hang:{v:'side',d:1300,props:P.pull,poles:{k1:[1,0],k2:[1,0],e1:[1,0],e2:[1,0]},k:[
+   {hip:[83,60],t:1,f1:[85,120],f2:[83,119],h1:[88,-20],h2:[86,-20],fr1:70,fr2:70},
+   {hip:[83,57],t:1,f1:[85,117],f2:[83,116],h1:[88,-20],h2:[86,-20],fr1:70,fr2:70}]},
+ dips:{v:'side',d:1100,props:P.dip,poles:{k1:[1,0],k2:[1,0],e1:[-1,0],e2:[-1,0]},k:[
+   {hip:[79,52],t:8,f1:[62,96],f2:[60,94],h1:[85,56],h2:[83,56],fr1:110,fr2:110},
+   {hip:[80,80],t:25,f1:[64,124],f2:[62,122],h1:[85,56],h2:[83,56],fr1:110,fr2:110}]},
+ ohp:{v:'side',d:1100,kb:1,poles:SIDE,k:[
+   S({f1:[83,128],f2:[79,128],h1:[93,36],h2:[91,37]}),
+   S({f1:[83,128],f2:[79,128],h1:[84,-10],h2:[82,-10]})]},
+ lizard:{v:'top',d:950,poles:{k1:[1,-.3],k2:[-1,-.3],e1:[1,0],e2:[-1,0]},k:[
+   {hip:[80,80],t:-6,h1:[98,4],h2:[58,70],f1:[88,139],f2:[52,104]},
+   {hip:[80,80],t:6,h1:[102,70],h2:[62,4],f1:[108,104],f2:[72,139]}]},
+ legraise:{v:'side',d:1300,props:P.dip,poles:SIDE,k:[
+   {hip:[82,52],t:3,f1:[84,112],f2:[82,112],h1:[85,56],h2:[83,56],fr1:80,fr2:80},
+   {hip:[82,52],t:-4,f1:[141,46],f2:[139,48],h1:[85,56],h2:[83,56],fr1:-10,fr2:-10}]},
+ squat:{v:'side',d:850,poles:SIDE,k:[
+   S({}),
+   {hip:[66,98],t:35,f1:[84,128],f2:[80,128],h1:[125,70],h2:[122,72]}]},
+ rdl:{v:'side',d:1400,kb:1,poles:SIDE,k:[
+   S({}),
+   {hip:[66,74],t:78,f1:[84,128],f2:[80,128],h1:[104,108],h2:[102,108]}]},
+ lunge:{v:'front',d:900,poles:{k1:[1,-.2],k2:[-1,-.2],e1:[1,.5],e2:[-1,.5]},k:[
+   {hip:[80,68],t:0,f1:[87,128],f2:[73,128],h1:[86,58],h2:[74,58]},
+   {hip:[98,90],t:0,f1:[128,128],f2:[45,128],h1:[104,78],h2:[92,78]},
+   {hip:[80,68],t:0,f1:[87,128],f2:[73,128],h1:[86,58],h2:[74,58]},
+   {hip:[62,90],t:0,f1:[115,128],f2:[32,128],h1:[68,78],h2:[56,78]}]},
+ calf:{v:'side',d:800,poles:SIDE,k:[
+   S({f1:[82,128],f2:[79,128]}),
+   S({hip:[80,61],f1:[82,121],f2:[79,121],h1:[83,64],h2:[80,64],fr1:45,fr2:45})]},
+ pullup:{v:'side',d:1150,props:P.pull,poles:{k1:[1,0],k2:[1,0],e1:[1,.3],e2:[1,.3]},k:[
+   {hip:[82,55],t:3,f1:[90,113],f2:[88,112],h1:[88,-25],h2:[86,-25],fr1:60,fr2:60},
+   {hip:[82,22],t:3,f1:[90,80],f2:[88,79],h1:[88,-25],h2:[86,-25],fr1:60,fr2:60}]},
+ row:{v:'side',d:1100,props:P.low,poles:{k1:[0,1],k2:[0,1],e1:[-1,.3],e2:[-1,.3]},k:[
+   {hip:[74,112],t:75,f1:[16,128],f2:[14,127],h1:[112,62],h2:[110,62],fr1:-80,fr2:-80},
+   {hip:[65,94],t:55,f1:[16,128],f2:[14,127],h1:[112,62],h2:[110,62],fr1:-80,fr2:-80}]},
+ pullover:{v:'side',d:1500,kb:1,props:P.bench,poles:{k1:[0,-1],k2:[0,-1],e1:[0,-1],e2:[0,-1]},k:[
+   {hip:[60,95],t:90,f1:[34,128],f2:[32,128],h1:[100,54],h2:[98,54]},
+   {hip:[60,95],t:90,f1:[34,128],f2:[32,128],h1:[137,108],h2:[135,108]}]},
+ curl:{v:'side',d:1000,kb:1,poles:{k1:[1,0],k2:[1,0],e1:[-1,.5],e2:[-1,.5]},k:[
+   S({f1:[83,128],f2:[79,128],h1:[87,70],h2:[85,70]}),
+   S({f1:[83,128],f2:[79,128],h1:[93,35],h2:[91,36]})]},
+ pushup:{v:'side',d:1000,poles:SIDE,k:[
+   {hip:[68.8,101.6],t:66,f1:[14,126],f2:[12,125],h1:[106,128],h2:[104,128],fr1:60,fr2:60},
+   {hip:[73.7,119.8],t:84,f1:[14,126],f2:[12,125],h1:[106,128],h2:[104,128],fr1:60,fr2:60}]},
+ swing:{v:'side',d:650,kb:1,poles:SIDE,k:[
+   {hip:[68,76],t:68,f1:[86,128],f2:[82,128],h1:[82,100],h2:[80,100]},
+   {hip:[80,68],t:-3,f1:[86,128],f2:[82,128],h1:[120,30],h2:[118,31]}]},
+ hollow:{v:'side',d:1600,poles:{k1:[0,-1],k2:[0,-1],e1:[0,-1],e2:[0,-1]},k:[
+   {hip:[72,122],t:78,f1:[13,113],f2:[13,115],h1:[148,104],h2:[146,105],fr1:175,fr2:175},
+   {hip:[72,122],t:80,f1:[13,110],f2:[13,112],h1:[148,101],h2:[146,102],fr1:175,fr2:175}]}
+};
+
+function pose(ex,time){
+  const k=ex.k,n=k.length,seq=n===2?[0,1]:k.map((_,i)=>i);
+  const cyc=seq.length*ex.d*(n===2?1:1);
+  let tt=(time%(n===2?2*ex.d:cyc));
+  let a,b,u;
+  if(n===2){ if(tt<ex.d){a=k[0];b=k[1];u=tt/ex.d}else{a=k[1];b=k[0];u=(tt-ex.d)/ex.d} }
+  else{const i=Math.floor(tt/ex.d);a=k[i];b=k[(i+1)%n];u=(tt-i*ex.d)/ex.d}
+  u=ease(u);
+  const o={};
+  for(const key of Object.keys(a)) o[key]=lerp(a[key],b[key]??a[key],u);
+  return o;
+}
+
+function solve(ex,p){
+  const sw=ex.v==='side'?0:12,hw=ex.v==='side'?0:7;
+  const pr=dir(p.t+90);
+  const sh=add(p.hip,dir(p.t),LEN.t);
+  const head=add(sh,dir(p.t),ex.v==='top'?9:LEN.neck);
+  const s1=add(sh,pr,sw),s2=add(sh,pr,-sw),q1=add(p.hip,pr,hw),q2=add(p.hip,pr,-hw);
+  const po=ex.poles;
+  const [k1,a1]=ik(q1,p.f1,LEN.leg,po.k1),[k2,a2]=ik(q2,p.f2,LEN.leg,po.k2);
+  const [e1,w1]=ik(s1,p.h1,LEN.arm,po.e1),[e2,w2]=ik(s2,p.h2,LEN.arm,po.e2);
+  return {sh,head,s1,s2,q1,q2,k1,a1,k2,a2,e1,w1,e2,w2};
+}
+
+const NS='http://www.w3.org/2000/svg';
+function build(svg,ex){
+  svg.setAttribute('viewBox','-10 -42 180 186');
+  let g='';
+  if(ex.v!=='top') g+=`<line x1="-10" y1="129.5" x2="170" y2="129.5" stroke="#2f333c" stroke-width="2"/>`;
+  g+=ex.props||'';
+  const far='#6b7080',near='#f3f4f6';
+  const L=(id,c,w=5)=>`<path id="${id}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  g+=L('lg2',far)+L('ar2',far)+L('ft2',far,4);
+  if(ex.rope) g+=`<path id="rp" fill="none" stroke="${'#8cc8ff'}" stroke-width="1.6"/>`;
+  g+=L('tor',near,6)+L('lg1',near)+L('ft1',near,4)+L('ar1',near);
+  g+=`<circle id="hd" r="7.5" fill="${near}"/>`;
+  if(ex.kb) g+=`<g id="kb"><circle r="6.5" fill="#8cc8ff"/><path d="M-4 -5 Q0 -12 4 -5" fill="none" stroke="#8cc8ff" stroke-width="2.4"/></g>`;
+  svg.innerHTML=g;
+  const q=id=>svg.querySelector('#'+id);
+  return {ex,svg,lg1:q('lg1'),lg2:q('lg2'),ar1:q('ar1'),ar2:q('ar2'),tor:q('tor'),hd:q('hd'),ft1:q('ft1'),ft2:q('ft2'),kb:q('kb'),rp:q('rp')};
+}
+const pt=p=>p[0].toFixed(1)+' '+p[1].toFixed(1);
+function draw(f,time){
+  const ex=f.ex,p=pose(ex,time),s=solve(ex,p);
+  f.lg1.setAttribute('d',`M${pt(s.q1)}L${pt(s.k1)}L${pt(s.a1)}`);
+  f.lg2.setAttribute('d',`M${pt(s.q2)}L${pt(s.k2)}L${pt(s.a2)}`);
+  f.ar1.setAttribute('d',`M${pt(s.s1)}L${pt(s.e1)}L${pt(s.w1)}`);
+  f.ar2.setAttribute('d',`M${pt(s.s2)}L${pt(s.e2)}L${pt(s.w2)}`);
+  let t=`M${pt(p.hip)}L${pt(s.sh)}`;
+  if(ex.v!=='side') t+=`M${pt(s.s1)}L${pt(s.s2)}M${pt(s.q1)}L${pt(s.q2)}`;
+  f.tor.setAttribute('d',t);
+  f.hd.setAttribute('cx',s.head[0]);f.hd.setAttribute('cy',s.head[1]);
+  if(ex.v==='side'){
+    const fo=(a,r)=>`M${pt(a)}L${pt([a[0]+9*Math.cos((r||0)*R),a[1]+9*Math.sin((r||0)*R)])}`;
+    f.ft1.setAttribute('d',fo(s.a1,p.fr1));f.ft2.setAttribute('d',fo(s.a2,p.fr2));
+  }
+  if(f.kb){const m=lerp(s.w1,s.w2,.5);f.kb.setAttribute('transform',`translate(${(m[0]+1).toFixed(1)} ${(m[1]+6).toFixed(1)})`)}
+  if(f.rp) f.rp.setAttribute('d',`M${pt(s.w1)}Q${pt(p.rp)} ${pt(s.w2)}`);
+}
+
+/* ---------- Plan ---------- */
+const LM=[
+ ['Prayer Squat','Tiefe Hocke, Handflächen zusammen, Ellbogen schieben die Knie nach außen.'],
+ ['Shoulder Dislocates','Stock oder Handtuch weit greifen, gestreckte Arme über den Kopf nach hinten und zurück.'],
+ ['Crab Reach','Tischposition, Hüfte hoch, eine Hand über den Kopf zur Seite greifen, Brust dreht auf.'],
+ ['Elephant Walks','Hände am Boden, Beine fast gestreckt, abwechselnd ein Knie beugen: Dehnung hinten im Bein.'],
+ ['V-W Stretch','Arme als V über dem Kopf, Ellbogen runter zum W, Schulterblätter zusammen.'],
+ ['Roundhouse Kick Stretch','Knie seitlich hoch, langsam nach vorn und zurück kreisen, Balance halten.'],
+ ['Hip Flexor Stretch','Halber Kniestand, Po anspannen, Hüfte nach vorn schieben.'],
+ ['Lateral Gorilla Walk','Tiefe Hocke, Hände zwischen die Füße, seitlich hinübersetzen und zurück.']
+];
+const warmPush={id:'warm',ex:'rope',n:'Aufwärmen',dose:'6 min · ohne Pause',cues:['3 min Seilspringen. Kein Seil: locker auf der Stelle hüpfen.','1 min Handgelenke: Vierfüßler, Finger zeigen zu den Knien, sanft vor und zurück wiegen.','2× 30 s Dead Hang an der Stange, Schultern locker.'],sets:0};
+const DAYS=[
+ {d:'16.12.',w:'Mi',z:1,s:'Tagdienst',id:'push'},
+ {d:'17.12.',w:'Do',z:2,s:'Nachtdienst',id:'legs'},
+ {d:'18.12.',w:'Fr',z:3,s:'nach der Nacht',id:null,x:'Gaga 10:00'},
+ {d:'19.12.',w:'Sa',z:4,s:'Tagdienst',id:'pull'},
+ {d:'20.12.',w:'So',z:5,s:'Nachtdienst',id:null},
+ {d:'21.12.',w:'Mo',z:6,s:'nach der Nacht',id:null},
+ {d:'22.12.',w:'Di',z:7,s:'frei',id:'full'},
+ {d:'23.12.',w:'Mi',z:8,s:'frei',id:null}
+];
+const PLAN={
+ push:{name:'Push',when:'Mi 16.12. · Tag 1 · Wache · ca. 40 min',note:'Erste Einheit: Übungen kennenlernen. Jede Wiederholung sauber, lieber langsamer als schneller.',steps:[
+  warmPush,
+  {id:'dips',ex:'dips',n:'Dips',dose:'2 Sätze · 3–4 Wdh. Reserve',cues:['Oberkörper leicht nach vorn, Brust vor den Händen.','Runter, bis die Ellbogen etwa 90° haben, dann hochdrücken.','Schultern weg von den Ohren.']},
+  {id:'ohp',ex:'ohp',n:'Goblet Overhead Press',dose:'2 Sätze · 10–15 Wdh. · leichte Kettlebell',cues:['Kettlebell an den Hörnern vor der Brust.','Po und Bauch fest, gerade über den Kopf drücken, oben Arme ganz strecken.','Kein Hohlkreuz, ruhiges Tempo.']},
+  {id:'lizard',ex:'lizard',n:'Lizard Crawl',dose:'2 Sätze · je 30 s',cues:['Draufsicht: rechte Hand vor, linkes Knie seitlich hoch, dann gegengleich.','Brust und Hüfte bleiben tief, die Wirbelsäule dreht mit.','Langsam lernen, nächste Woche auf Zeit.']},
+  {id:'legraise',ex:'legraise',n:'Leg Raises am Barren',dose:'2 Sätze · 8–12 Wdh.',cues:['Im Stütz auf dem Barren, Schultern unten.','Gestreckte Beine nach vorn hoch bis etwa waagerecht.','Langsam ab, nicht schwingen.']}
+ ]},
+ legs:{name:'Legs',when:'Do 17.12. · Tag 2 · vor oder im Nachtdienst · ca. 45 min',note:'Zu Hause reicht die 8-kg-Kettlebell: beim RDL 3 s langsam runter. Danach Liquid Motion.',steps:[
+  {id:'warm',ex:'rope',n:'Aufwärmen',dose:'3–5 min',cues:['Seilspringen oder locker auf der Stelle hüpfen.','10 ruhige Kniebeugen ohne Druck.'],sets:0},
+  {id:'squat',ex:'squat',n:'Air Squats',dose:'2 Sätze · 20–30 Wdh. · zügig',cues:['Tief runter, ohne zu erzwingen, Fersen bleiben am Boden.','Kräftig hoch, unten weich abfangen.','Arme vorn zum Ausbalancieren.']},
+  {id:'rdl',ex:'rdl',n:'Kettlebell RDL',dose:'2 Sätze · 12–15 Wdh.',cues:['Hüfte nach hinten schieben, nicht in die Knie sinken.','Rücken gerade, Kettlebell nah am Bein.','Runter bis zur Dehnung hinten im Oberschenkel, dann Hüfte vor.']},
+  {id:'lunge',ex:'lunge',n:'Multi-Directional Lunge',dose:'2 Sätze · 3 Runden pro Seite',cues:['Eine Runde: rechts nach vorn, zur Seite, nach hinten, dann links.','Bild zeigt die seitliche Richtung: ein Bein beugt, das andere bleibt gestreckt.','Knie zeigt in Richtung Fußspitze.']},
+  {id:'calf',ex:'calf',n:'Calf Raises',dose:'2 Sätze · 15–20 Wdh.',cues:['Ganz hoch auf die Fußballen, kurz halten, langsam ab.','Zu leicht: einbeinig oder auf einer Stufe.']}
+ ],lm:true},
+ pull:{name:'Pull',when:'Sa 19.12. · Tag 4 · Wache · ca. 40 min',note:'Du schaffst 9+ Klimmzüge: hier 5–6 sauber, Rest in Reserve. Abends Kizomba.',steps:[
+  {id:'warm',ex:'hang',n:'Aufwärmen',dose:'5 min',cues:['1 min Handgelenke wie bei Push.','2× 30 s Dead Hang: erst locker hängen, dann Schultern aktiv nach unten ziehen.','5 lockere Rows.'],sets:0},
+  {id:'pullup',ex:'pullup',n:'Tactical Pull Ups',dose:'2 Sätze · 5–6 Wdh.',cues:['Daumen auf der Stange, nicht drumherum, wie beim Hochziehen an einer Mauer.','Körper leicht hohl, Beine etwas vor.','Brust zur Stange, kontrolliert runter bis fast gestreckt.']},
+  {id:'row',ex:'row',n:'Bodyweight Row',dose:'2 Sätze · 10–15 Wdh.',cues:['Unter einer niedrigen Stange oder am Barren, Körper gerade wie ein Brett.','Brustbein zur Stange ziehen, Schulterblätter zusammen.','Je flacher der Körper, desto schwerer.']},
+  {id:'pullover',ex:'pullover',n:'Kettlebell Pullover',dose:'2 Sätze · 10–12 Wdh. · leicht',cues:['Liegend auf einer Bank, Kettlebell mit gestreckten Armen über der Brust.','Langsam hinter den Kopf, nur so weit es angenehm ist.','Rippen unten halten, mit dem Rücken zurückziehen.']},
+  {id:'curl',ex:'curl',n:'Goblet Curls',dose:'2 Sätze · 12–20 Wdh.',cues:['Kettlebell an den Hörnern, Ellbogen bleiben am Körper.','Hoch zur Brust, ab bis die Arme fast gestreckt sind.']}
+ ]},
+ full:{name:'Full Body',when:'Di 22.12. · Tag 7 · zu Hause, 8 kg · ca. 50 min',note:'Vormittags, vor oder nach Reflexion und Planung (10:00–10:30). Ohne Stange: Pull kam an Tag 4.',steps:[
+  {id:'warm',ex:'rope',n:'Aufwärmen',dose:'3–5 min',cues:['Seilspringen oder auf der Stelle hüpfen, Arme kreisen.'],sets:0},
+  {id:'pushup',ex:'pushup',n:'Push Ups',dose:'2 Sätze · 3–4 Wdh. Reserve',cues:['Körper ein Brett, Hände unter den Schultern.','Brust fast zum Boden, Ellbogen schräg nach hinten.']},
+  {id:'ohp',ex:'ohp',n:'Goblet Overhead Press',dose:'2 Sätze · 15–20 Wdh.',cues:['Wie an Tag 1, mit 8 kg mehr Wiederholungen.','Oben Arme ganz strecken.']},
+  {id:'swing',ex:'swing',n:'Kettlebell Swings',dose:'2 Sätze · 20 Wdh.',cues:['Die Kraft kommt aus der Hüfte, nicht aus den Armen.','Hüfte nach hinten, dann explosiv nach vorn: die Kettlebell schwingt bis Brusthöhe.','Keine Kniebeuge, Rücken gerade.']},
+  {id:'curl',ex:'curl',n:'Goblet Curls',dose:'2 Sätze · 15–20 Wdh.',cues:['Ellbogen am Körper, ruhig ab.']},
+  {id:'lunge',ex:'lunge',n:'Multi-Directional Lunge',dose:'2 Sätze · 3 Runden pro Seite',cues:['Vor, seitlich, zurück, dann das andere Bein.']},
+  {id:'hollow',ex:'hollow',n:'Hollow Body Hold',dose:'2 Sätze · 20–30 s',cues:['Rückenlage, unterer Rücken fest am Boden.','Arme und Beine gestreckt leicht anheben, Bauch fest.','Hohlkreuz kommt: Beine höher oder Knie beugen.']}
+ ],lm:true}
+};
+
+/* ---------- Speicher ---------- */
+let done={};
+try{done=JSON.parse(localStorage.getItem('sm-w1')||'{}')}catch(e){done={}}
+const save=()=>{try{localStorage.setItem('sm-w1',JSON.stringify(done))}catch(e){}};
+
+/* ---------- Ansicht ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let figs=[];
+const order=['push','legs','pull','full'];
+function today(){const n=new Date();return [n.getFullYear(),n.getMonth()+1,n.getDate()]}
+function pickNext(){
+  const [y,m,d]=today();
+  for(const D of DAYS){const dd=+D.d.slice(0,2);if(!D.id)continue;if(y<2026||(y===2026&&(m<12||d<=dd)))return D}
+  return DAYS[0];
+}
+function render(id){
+  if(!PLAN[id]) id='push';
+  const p=PLAN[id];
+  $('tabs').innerHTML=order.map(k=>`<button type="button" data-s="${k}" aria-pressed="${k===id}">${PLAN[k].name}</button>`).join('');
+  $('week').querySelectorAll('.day').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+  let h=`<div class="shead"><h2>${esc(p.name)}</h2><p class="meta">${esc(p.when)}</p><p class="note">${esc(p.note)}</p></div>`;
+  const real=p.steps.filter(s=>s.sets!==0).length;let c=0;
+  h+=p.steps.map(s=>{
+    const isW=s.sets===0; if(!isW)c++;
+    const label=isW?'Zuerst':`Übung ${c} von ${real}`;
+    const btns=isW?'':`<div class="sets">${[1,2].map(i=>{const key=`${id}:${s.id}:${i}`;return `<button type="button" class="${done[key]?'done':''}" data-k="${key}">Satz ${i}${done[key]?' ✓':''}</button>`}).join('')}</div>`;
+    return `<article class="step"><svg data-ex="${s.ex}" role="img" aria-label="Animation: ${esc(s.n)}"></svg><div><div class="no">${label}</div><h3>${esc(s.n)}</h3><p class="dose">${esc(s.dose)}</p><ul>${s.cues.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${btns}</div></article>`;
+  }).join('');
+  if(p.lm) h+=`<article class="step" style="display:block"><div class="no">Zum Schluss</div><h3>Liquid Motion</h3><p class="dose">1–2 Runden · je 30 s · ohne Pause</p><p class="meta" style="margin:0">Nichts erzwingen, es soll sich gut anfühlen.</p><div class="lm">${LM.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></article>`;
+  $('session').innerHTML=h;
+  figs=[...$('session').querySelectorAll('svg[data-ex]')].map(svg=>build(svg,EX[svg.dataset.ex]));
+  figs.forEach(f=>draw(f,reduce?f.ex.d*.5:0));
+  if(location.hash!=='#'+id) history.replaceState(null,'','#'+id);
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+$('week').innerHTML=DAYS.map(D=>`<button type="button" class="day${D.id?'':' rest'}" ${D.id?`data-s="${D.id}"`:'disabled'}><small>${D.w} ${D.d}</small><small>Tag ${D.z} · ${esc(D.s)}</small><b>${D.id?PLAN[D.id].name:(D.x?esc(D.x):'frei')}</b></button>`).join('');
+
+const nx=pickNext();
+$('next').innerHTML=`<div><span>Als Nächstes · ${nx.w} ${nx.d} · ${esc(nx.s)}</span><b>${PLAN[nx.id].name}</b></div><button type="button" data-s="${nx.id}">Los</button>`;
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.s){render(b.dataset.s);if(b.closest('#next'))$('session').scrollIntoView({behavior:reduce?'auto':'smooth'});return}
+  if(b.dataset.k){const k=b.dataset.k;done[k]=!done[k];save();b.classList.toggle('done',!!done[k]);b.textContent=b.textContent.replace(' ✓','')+(done[k]?' ✓':'');if(done[k])startRest();return}
+  if(b.id==='tstop'){stopRest()}
+});
+window.addEventListener('hashchange',()=>render(location.hash.slice(1)));
+
+/* ---------- Pausentimer ---------- */
+let tEnd=0,tInt=null,actx=null;
+function beep(){try{if(!actx)return;const t=actx.currentTime;[0,.25,.5].forEach((d,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=i===2?1320:880;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.4,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.2);o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+.22)})}catch(e){}}
+function startRest(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}tEnd=Date.now()+60000;$('timer').classList.add('show');$('timer').classList.remove('over');clearInterval(tInt);tick();tInt=setInterval(tick,250)}
+function tick(){const left=Math.max(0,tEnd-Date.now());$('tnum').textContent=Math.ceil(left/1000);$('tbar').style.width=(left/600)+'%';if(left<=0){clearInterval(tInt);beep();$('timer').classList.add('over');$('tlbl').textContent='Weiter';}else $('tlbl').textContent='Pause'}
+function stopRest(){clearInterval(tInt);$('timer').classList.remove('show')}
+
+/* ---------- Raster ---------- */
+{let g='';for(let i=0;i<=20;i++){const x=i*5;g+=`<line x1="50" y1="62" x2="${x*3-100}" y2="100" stroke="#3b3f4a" stroke-width=".15"/>`;}
+ for(let j=1;j<10;j++){const y=62+(38*(j/9)**1.8);g+=`<line x1="0" y1="${y.toFixed(2)}" x2="100" y2="${y.toFixed(2)}" stroke="#3b3f4a" stroke-width=".12"/>`;}
+ for(let i=0;i<=20;i++){g+=`<line x1="50" y1="38" x2="${i*15-100}" y2="0" stroke="#2c2f38" stroke-width=".12"/>`;}
+ $('grid').innerHTML=g;}
+
+render(location.hash.slice(1)||nx.id);
+if('serviceWorker' in navigator&&location.hostname.endsWith('github.io')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if(!reduce){const loop=t=>{for(const f of figs)draw(f,t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+}
+</script>
+</body>
+</html>
