@@ -77,6 +77,21 @@ button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 footer{color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
 footer p{margin:6px 0}
 @media(prefers-reduced-motion:reduce){.timer{transition:none}}
+.setrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+.setrow .sl{min-width:4.2em;color:var(--dim);font-size:14px}
+.setrow label{display:flex;align-items:center;gap:4px;color:var(--dim);font-size:14px}
+.setrow input,.fld{font:600 16px Inter,sans-serif;color:var(--ink);background:#0b0c10;border:1px solid #3a3e48;border-radius:8px;padding:8px;min-height:44px}
+.setrow input{width:4.6em;text-align:center}
+.setrow input::placeholder{color:#5d626d}
+.setrow button.ck{min-width:56px}
+.setrow.done button.ck{background:#173322;border-color:var(--ok);color:var(--ok)}
+.setrow.done input{border-color:#2e5a40}
+.fld{width:100%;font-weight:400;margin-top:6px}
+.last{color:var(--dim);font-size:14px;margin:0 0 6px}
+.sync{display:block;width:100%;text-align:left;margin:10px 0 0;font-weight:400;font-size:14px;color:var(--dim);background:var(--card)}
+.sync.ok{color:var(--ok)}
+.sync.warn{color:#ffd28c}
+details summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:44px;display:flex;align-items:center}
 </style>
 </head>
 <body>
@@ -101,6 +116,7 @@ footer p{margin:6px 0}
 <div class="week" id="week" style="margin-top:12px"></div>
 
 <div class="tabs" id="tabs" role="group" aria-label="Einheit wählen"></div>
+<button type="button" class="sync" id="sync"></button>
 <section id="session"></section>
 </div>
 </main>
@@ -108,7 +124,14 @@ footer p{margin:6px 0}
 <footer class="band">
 <div class="wrap">
 <p>Woche 1 geht nur ums Kennenlernen: Technik vor Zahl. Merk dir die Wiederholungen. Nächste Woche kommen 1–2 pro Satz dazu.</p>
-<p>Zieht es im Ellbogen, Handgelenk oder in der Schulter, beende die Übung. Abgehakte Sätze bleiben nur auf diesem Gerät gespeichert.</p>
+<p>Zieht es im Ellbogen, Handgelenk oder in der Schulter, beende die Übung.</p>
+<p>Zahlen eintragen, dann ✓: Der Satz geht als Zeile ins Google Sheet. Ohne Netz merkt sich die App die Einträge und schickt sie nach. Die graue Zahl im Feld ist dein Wert vom letzten Mal.</p>
+<details id="sheetset"><summary>Google Sheet verbinden</summary>
+<p class="meta">Web-App-Adresse aus Apps Script, endet auf <code>/exec</code>:</p>
+<input id="surl" class="fld" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec">
+<div class="sets" style="margin-top:8px"><button id="ssave" type="button">Speichern und testen</button></div>
+<p class="meta" id="stest"></p>
+</details>
 <p>Videos zu jeder Übung im Kurs: <a href="https://www.thebioneer.com/course/supermover-superfunctional-training-evo/">SuperFunctional 3: SUPERMOVER</a>, Abschnitt „Evolution – Core Moves“ und „Video Tutorials – Liquid Motion“.</p>
 <p>Plan von Claude vorgeschlagen, Woche 1 (15.12.). Quelle der Übungen: SUPERMOVER: Evolution (Adam Sinicki, The Bioneer).</p>
 </div>
@@ -281,8 +304,8 @@ const LM=[
 const warmPush={id:'warm',ex:'rope',n:'Aufwärmen',dose:'6 min · ohne Pause',cues:['3 min Seilspringen. Kein Seil: locker auf der Stelle hüpfen.','1 min Handgelenke: Vierfüßler, Finger zeigen zu den Knien, sanft vor und zurück wiegen.','2× 30 s Dead Hang an der Stange, Schultern locker.'],sets:0};
 const DAYS=[
  {d:'16.12.',w:'Mi',z:1,s:'Tagdienst',id:'push'},
- {d:'17.12.',w:'Do',z:2,s:'Nachtdienst',id:'legs'},
- {d:'18.12.',w:'Fr',z:3,s:'nach der Nacht',id:null,x:'Gaga 10:00'},
+ {d:'17.12.',w:'Do',z:2,s:'Tagdienst 9–21',id:null},
+ {d:'18.12.',w:'Fr',z:3,s:'frei',id:'legs',x:'Gaga 10:00'},
  {d:'19.12.',w:'Sa',z:4,s:'Tagdienst',id:'pull'},
  {d:'20.12.',w:'So',z:5,s:'Nachtdienst',id:null},
  {d:'21.12.',w:'Mo',z:6,s:'nach der Nacht',id:null},
@@ -297,7 +320,7 @@ const PLAN={
   {id:'lizard',ex:'lizard',n:'Lizard Crawl',dose:'2 Sätze · je 30 s',cues:['Draufsicht: rechte Hand vor, linkes Knie seitlich hoch, dann gegengleich.','Brust und Hüfte bleiben tief, die Wirbelsäule dreht mit.','Langsam lernen, nächste Woche auf Zeit.']},
   {id:'legraise',ex:'legraise',n:'Leg Raises am Barren',dose:'2 Sätze · 8–12 Wdh.',cues:['Im Stütz auf dem Barren, Schultern unten.','Gestreckte Beine nach vorn hoch bis etwa waagerecht.','Langsam ab, nicht schwingen.']}
  ]},
- legs:{name:'Legs',when:'Do 17.12. · Tag 2 · vor oder im Nachtdienst · ca. 45 min',note:'Zu Hause reicht die 8-kg-Kettlebell: beim RDL 3 s langsam runter. Danach Liquid Motion.',steps:[
+ legs:{name:'Legs',when:'Fr 18.12. · Tag 3 · nach Gaga, falls die nicht zu intensiv war, sonst So 20.12. · ca. 45 min',note:'Zu Hause reicht die 8-kg-Kettlebell: beim RDL 3 s langsam runter. Danach Liquid Motion.',steps:[
   {id:'warm',ex:'rope',n:'Aufwärmen',dose:'3–5 min',cues:['Seilspringen oder locker auf der Stelle hüpfen.','10 ruhige Kniebeugen ohne Druck.'],sets:0},
   {id:'squat',ex:'squat',n:'Air Squats',dose:'2 Sätze · 20–30 Wdh. · zügig',cues:['Tief runter, ohne zu erzwingen, Fersen bleiben am Boden.','Kräftig hoch, unten weich abfangen.','Arme vorn zum Ausbalancieren.']},
   {id:'rdl',ex:'rdl',n:'Kettlebell RDL',dose:'2 Sätze · 12–15 Wdh.',cues:['Hüfte nach hinten schieben, nicht in die Knie sinken.','Rücken gerade, Kettlebell nah am Bein.','Runter bis zur Dehnung hinten im Oberschenkel, dann Hüfte vor.']},
@@ -323,9 +346,19 @@ const PLAN={
 };
 
 /* ---------- Speicher ---------- */
-let done={};
-try{done=JSON.parse(localStorage.getItem('sm-w1')||'{}')}catch(e){done={}}
-const save=()=>{try{localStorage.setItem('sm-w1',JSON.stringify(done))}catch(e){}};
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const st=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let LOG=ld('sm-log',{});            // ID -> Zeile, alle Sätze auf diesem Gerät
+let Q=ld('sm-q',{up:{},del:[]});     // noch nicht ans Sheet gesendet
+if(!Q.up)Q.up={};if(!Q.del)Q.del=[];
+const saveAll=()=>{st('sm-log',LOG);st('sm-q',Q)};
+const pad=n=>String(n).padStart(2,'0');
+const isoDay=()=>{const n=new Date();return n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate())};
+const hhmm=()=>{const n=new Date();return pad(n.getHours())+':'+pad(n.getMinutes())};
+const FIELDS=s=>s.f||(s.ex==='lizard'?['m','s']:s.ex==='hollow'?['s']:(EX[s.ex]&&EX[s.ex].kb)?['Wdh','kg']:['Wdh']);
+function lastOf(name,i){let best=null;const d=isoDay();for(const r of Object.values(LOG)){if(r['Übung']===name&&r.Satz===i&&r.Datum<d&&(!best||r.Datum>best.Datum))best=r}return best}
+const fmt=r=>['Wdh','m','s'].filter(f=>r[f]!=='').map(f=>r[f]+(f==='Wdh'?'':' '+f)).join(' / ')+(r.kg!==''?' × '+r.kg+' kg':'');
+function lastLine(name){const rs=[1,2].map(i=>lastOf(name,i)).filter(Boolean);if(!rs.length)return '';const d=rs[0].Datum.split('-');return `<p class="last">Zuletzt ${d[2]}.${d[1]}.: ${rs.map(r=>esc(fmt(r))).join(' · ')}</p>`}
 
 /* ---------- Ansicht ---------- */
 const $=id=>document.getElementById(id);
@@ -338,9 +371,14 @@ function pickNext(){
   for(const D of DAYS){const dd=+D.d.slice(0,2);if(!D.id)continue;if(y<2026||(y===2026&&(m<12||d<=dd)))return D}
   return DAYS[0];
 }
+const rid=(w,sid,i)=>isoDay()+'|'+w+'|'+sid+'|'+i;
+function setRows(w,sid,name,fs){return [1,2].map(i=>{const id=rid(w,sid,i),r=LOG[id],last=name?lastOf(name,i):null;
+  return `<div class="setrow${r?' done':''}" data-id="${id}" data-i="${i}"><span class="sl">Satz ${i}</span>${fs.map(f=>`<label><input inputmode="decimal" data-f="${f}" value="${r&&r[f]!==''?esc(r[f]):''}" placeholder="${last&&last[f]!==''?esc(last[f]):''}" aria-label="Satz ${i} ${f}">${f}</label>`).join('')}<button type="button" class="ck" aria-pressed="${!!r}" aria-label="Satz ${i} fertig">✓</button></div>`}).join('')}
+function noteField(w,sid){const r=LOG[rid(w,sid,1)]||LOG[rid(w,sid,2)];return `<input class="fld xnote" placeholder="Notiz (optional)" value="${r&&r.Notiz?esc(r.Notiz):''}" aria-label="Notiz">`}
+let cur='push';
 function render(id){
   if(!PLAN[id]) id='push';
-  const p=PLAN[id];
+  const p=PLAN[id];cur=id;
   $('tabs').innerHTML=order.map(k=>`<button type="button" data-s="${k}" aria-pressed="${k===id}">${PLAN[k].name}</button>`).join('');
   $('week').querySelectorAll('.day').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
   let h=`<div class="shead"><h2>${esc(p.name)}</h2><p class="meta">${esc(p.when)}</p><p class="note">${esc(p.note)}</p></div>`;
@@ -348,9 +386,11 @@ function render(id){
   h+=p.steps.map(s=>{
     const isW=s.sets===0; if(!isW)c++;
     const label=isW?'Zuerst':`Übung ${c} von ${real}`;
-    const btns=isW?'':`<div class="sets">${[1,2].map(i=>{const key=`${id}:${s.id}:${i}`;return `<button type="button" class="${done[key]?'done':''}" data-k="${key}">Satz ${i}${done[key]?' ✓':''}</button>`}).join('')}</div>`;
-    return `<article class="step"><svg data-ex="${s.ex}" role="img" aria-label="Animation: ${esc(s.n)}"></svg><div><div class="no">${label}</div><h3>${esc(s.n)}</h3><p class="dose">${esc(s.dose)}</p><ul>${s.cues.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${btns}</div></article>`;
+    const btns=isW?'':lastLine(s.n)+setRows(id,s.id,s.n,FIELDS(s))+noteField(id,s.id);
+    return `<article class="step" data-n="${esc(s.n)}"><svg data-ex="${s.ex}" role="img" aria-label="Animation: ${esc(s.n)}"></svg><div><div class="no">${label}</div><h3>${esc(s.n)}</h3><p class="dose">${esc(s.dose)}</p><ul>${s.cues.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${btns}</div></article>`;
   }).join('');
+  const xr=LOG[rid(id,'extra',1)]||LOG[rid(id,'extra',2)];
+  h+=`<article class="step" style="display:block" data-extra="1" data-n="Zusatz"><div class="no">Optional</div><h3>Zusatzübung</h3><input class="fld xname" placeholder="Name, z. B. Push Ups" value="${xr?esc(xr['Übung']):''}" aria-label="Name der Zusatzübung">${setRows(id,'extra','',['Wdh','kg'])}${noteField(id,'extra')}</article>`;
   if(p.lm) h+=`<article class="step" style="display:block"><div class="no">Zum Schluss</div><h3>Liquid Motion</h3><p class="dose">1–2 Runden · je 30 s · ohne Pause</p><p class="meta" style="margin:0">Nichts erzwingen, es soll sich gut anfühlen.</p><div class="lm">${LM.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></article>`;
   $('session').innerHTML=h;
   figs=[...$('session').querySelectorAll('svg[data-ex]')].map(svg=>build(svg,EX[svg.dataset.ex]));
@@ -367,10 +407,48 @@ $('next').innerHTML=`<div><span>Als Nächstes · ${nx.w} ${nx.d} · ${esc(nx.s)}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.s){render(b.dataset.s);if(b.closest('#next'))$('session').scrollIntoView({behavior:reduce?'auto':'smooth'});return}
-  if(b.dataset.k){const k=b.dataset.k;done[k]=!done[k];save();b.classList.toggle('done',!!done[k]);b.textContent=b.textContent.replace(' ✓','')+(done[k]?' ✓':'');if(done[k])startRest();return}
-  if(b.id==='tstop'){stopRest()}
+  if(b.classList.contains('ck')){const el=b.closest('.setrow'),id=el.dataset.id;
+    if(LOG[id]){delete LOG[id];delete Q.up[id];if(!Q.del.includes(id))Q.del.push(id);el.classList.remove('done');b.setAttribute('aria-pressed','false')}
+    else{put(el);el.classList.add('done');b.setAttribute('aria-pressed','true');startRest()}
+    saveAll();flush();return}
+  if(b.id==='tstop'){stopRest();return}
+  if(b.id==='sync'){const d=$('sheetset');d.open=true;d.scrollIntoView({behavior:reduce?'auto':'smooth'});return}
+  if(b.id==='ssave'){saveUrl()}
 });
 window.addEventListener('hashchange',()=>render(location.hash.slice(1)));
+
+/* ---------- Eintragen + Google Sheet ---------- */
+function rowOf(el){const art=el.closest('article'),id=el.dataset.id,old=LOG[id];
+  const name=art.dataset.extra?(art.querySelector('.xname').value.trim()||'Zusatz'):art.dataset.n;
+  const r={ID:id,Datum:id.slice(0,10),Zeit:old?old.Zeit:hhmm(),Workout:PLAN[cur].name,'Übung':name,Satz:+el.dataset.i,Wdh:'',kg:'',m:'',s:'',Notiz:art.querySelector('.xnote').value.trim()};
+  el.querySelectorAll('input[data-f]').forEach(x=>{const v=x.value.replace(',','.').trim();r[x.dataset.f]=v===''?'':(isNaN(+v)?v:+v)});
+  return r}
+function put(el){const r=rowOf(el);LOG[r.ID]=r;Q.up[r.ID]=r;Q.del=Q.del.filter(x=>x!==r.ID)}
+document.addEventListener('change',e=>{const t=e.target,art=t.closest('article');if(!art)return;
+  if(t.matches('input[data-f]')){const el=t.closest('.setrow');if(LOG[el.dataset.id]){put(el);saveAll();flush()}return}
+  if(t.matches('.xnote,.xname')){art.querySelectorAll('.setrow.done').forEach(put);saveAll();flush()}});
+let busy=false,lastErr='';
+function status(){const url=localStorage.getItem('sm-url'),n=Object.keys(Q.up).length+Q.del.length,s=$('sync');
+  s.className='sync';
+  if(!url){s.textContent=`Google Sheet nicht verbunden${n?` · ${n} Einträge warten auf dem Handy`:''} · einrichten`;s.classList.add('warn');return}
+  if(!n){s.textContent='Google Sheet: alles gesendet ✓';s.classList.add('ok');return}
+  s.textContent=`Google Sheet: ${n} offen`+(!navigator.onLine?' · kein Netz, wird nachgeschickt':lastErr?' · Senden fehlgeschlagen, neuer Versuch läuft':' · wird gesendet');s.classList.add('warn')}
+async function flush(){status();const url=localStorage.getItem('sm-url');
+  if(!url||busy||!navigator.onLine||(!Object.keys(Q.up).length&&!Q.del.length))return;
+  busy=true;const up=Object.assign({},Q.up),del=Q.del.slice();
+  try{const res=await fetch(url,{method:'POST',body:JSON.stringify({rows:Object.values(up),del})});const j=await res.json();if(!j.ok)throw new Error(j.error||'Fehler');
+    for(const k in up)if(Q.up[k]===up[k])delete Q.up[k];Q.del=Q.del.filter(x=>!del.includes(x));saveAll();lastErr=''}
+  catch(e){lastErr=String(e)}
+  busy=false;status();
+  if(!lastErr&&(Object.keys(Q.up).length||Q.del.length))flush()}
+async function saveUrl(){const u=$('surl').value.trim(),t=$('stest');
+  if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(u)){t.textContent='Die Adresse muss mit https://script.google.com/ beginnen und auf /exec enden.';return}
+  localStorage.setItem('sm-url',u);t.textContent='Teste …';
+  try{const j=await (await fetch(u)).json();t.textContent=j.ok?'Verbindung steht ✓':'Antwort ohne ok, Skript prüfen.'}catch(e){t.textContent='Keine Verbindung: '+e.message}
+  flush()}
+$('surl').value=localStorage.getItem('sm-url')||'';
+window.addEventListener('online',flush);
+setInterval(flush,30000);
 
 /* ---------- Pausentimer ---------- */
 let tEnd=0,tInt=null,actx=null;
@@ -386,6 +464,7 @@ function stopRest(){clearInterval(tInt);$('timer').classList.remove('show')}
  $('grid').innerHTML=g;}
 
 render(location.hash.slice(1)||nx.id);
+flush();
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 if(!reduce){const loop=t=>{for(const f of figs)draw(f,t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 }
