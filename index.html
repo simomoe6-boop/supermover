@@ -98,8 +98,8 @@ details summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:44px;
 <header class="band hero">
 <svg class="grid" id="grid" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"></svg>
 <div class="wrap">
-<h1>SuperMover<br>Woche 1</h1>
-<p class="kick">Kennenlernen · Mi 16.12. bis Mi 23.12. · Evolution Level 2, auf deine vier Tage verteilt</p>
+<h1>SuperMover<br>Woche 2</h1>
+<p class="kick">Do 24.12. bis Do 31.12. · Übungen nach deinem Stand vom 22.12. · Einheiten nach Lage, Tag für Tag</p>
 <div class="next" id="next"></div>
 <div class="rules">
 <div><b>2 Sätze</b><span>pro Übung, nicht mehr</span></div>
@@ -117,13 +117,14 @@ details summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:44px;
 
 <div class="tabs" id="tabs" role="group" aria-label="Einheit wählen"></div>
 <button type="button" class="sync" id="sync"></button>
+<p class="meta" id="appnote" hidden>Eintragen und Senden gehen nur in der App: <a href="https://simomoe6-boop.github.io/supermover/">simomoe6-boop.github.io/supermover</a></p>
 <section id="session"></section>
 </div>
 </main>
 
 <footer class="band">
 <div class="wrap">
-<p>Woche 1 geht nur ums Kennenlernen: Technik vor Zahl. Merk dir die Wiederholungen. Nächste Woche kommen 1–2 pro Satz dazu.</p>
+<p>Woche 2: Übungen auf deinem Stand statt Kennenlernen. Nichts bis zum Versagen, ein Test endet, wenn die Technik bricht.</p>
 <p>Zieht es im Ellbogen, Handgelenk oder in der Schulter, beende die Übung.</p>
 <p>Zahlen eintragen, dann ✓: Der Satz geht als Zeile ins Google Sheet. Ohne Netz merkt sich die App die Einträge und schickt sie nach. Die graue Zahl im Feld ist dein Wert vom letzten Mal.</p>
 <details id="sheetset"><summary>Google Sheet verbinden</summary>
@@ -133,7 +134,7 @@ details summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:44px;
 <p class="meta" id="stest"></p>
 </details>
 <p>Videos zu jeder Übung im Kurs: <a href="https://www.thebioneer.com/course/supermover-superfunctional-training-evo/">SuperFunctional 3: SUPERMOVER</a>, Abschnitt „Evolution – Core Moves“ und „Video Tutorials – Liquid Motion“.</p>
-<p>Plan von Claude vorgeschlagen, Woche 1 (15.12.). Quelle der Übungen: SUPERMOVER: Evolution (Adam Sinicki, The Bioneer).</p>
+<p>Plan von Claude vorgeschlagen, Woche 1 (15.12.), Woche 2 (25.12.). Quelle der Übungen: SUPERMOVER: Evolution (Adam Sinicki, The Bioneer).</p>
 </div>
 </footer>
 
@@ -224,6 +225,18 @@ const EX={
  swing:{v:'side',d:650,kb:1,poles:SIDE,k:[
    {hip:[68,76],t:68,f1:[86,128],f2:[82,128],h1:[82,100],h2:[80,100]},
    {hip:[80,68],t:-3,f1:[86,128],f2:[82,128],h1:[120,30],h2:[118,31]}]},
+ pistol:{v:'side',d:1300,poles:{k1:[1,0],k2:[0,-1],e1:[-1,1],e2:[-1,1]},k:[
+   {hip:[80,68],t:2,f1:[82,128],f2:[128,92],h1:[122,62],h2:[120,63],fr2:-20},
+   {hip:[76,110],t:38,f1:[82,128],f2:[134,116],h1:[128,90],h2:[126,91],fr2:-10}]},
+ slrdl:{v:'side',d:1500,kb:1,poles:{k1:[1,0],k2:[0,1],e1:[-1,1],e2:[-1,1]},k:[
+   S({f2:[79,127],fr2:0}),
+   {hip:[74,72],t:84,f1:[82,128],f2:[17,64],h1:[110,108],h2:[108,108],fr2:90}]},
+ kbrot:{v:'front',d:900,kb:1,poles:{k1:[1,0],k2:[-1,0],e1:[1,1],e2:[-1,1]},k:[
+   {hip:[80,74],t:-6,f1:[94,128],f2:[66,128],h1:[62,94],h2:[66,96]},
+   {hip:[80,68],t:6,f1:[94,128],f2:[66,128],h1:[104,18],h2:[100,16]}]},
+ pike:{v:'side',d:1100,poles:{k1:[1,0],k2:[1,0],e1:[-1,0],e2:[-1,0]},k:[
+   {hip:[62,70],t:145,f1:[44,128],f2:[42,127],h1:[112,128],h2:[110,128]},
+   {hip:[70,74],t:150,f1:[44,128],f2:[42,127],h1:[112,128],h2:[110,128]}]},
  hollow:{v:'side',d:1600,poles:{k1:[0,-1],k2:[0,-1],e1:[0,-1],e2:[0,-1]},k:[
    {hip:[72,122],t:78,f1:[13,113],f2:[13,115],h1:[148,104],h2:[146,105],fr1:175,fr2:175},
    {hip:[72,122],t:80,f1:[13,110],f2:[13,112],h1:[148,101],h2:[146,102],fr1:175,fr2:175}]}
@@ -303,45 +316,46 @@ const LM=[
 ];
 const warmPush={id:'warm',ex:'rope',n:'Aufwärmen',dose:'6 min · ohne Pause',cues:['3 min Seilspringen. Kein Seil: locker auf der Stelle hüpfen.','1 min Handgelenke: Vierfüßler, Finger zeigen zu den Knien, sanft vor und zurück wiegen.','2× 30 s Dead Hang an der Stange, Schultern locker.'],sets:0};
 const DAYS=[
- {d:'16.12.',w:'Mi',z:1,s:'Tagdienst',id:'push'},
- {d:'17.12.',w:'Do',z:2,s:'Tagdienst 9–21',id:null},
- {d:'18.12.',w:'Fr',z:3,s:'frei',id:'legs',x:'Gaga 10:00'},
- {d:'19.12.',w:'Sa',z:4,s:'Tagdienst',id:'pull'},
- {d:'20.12.',w:'So',z:5,s:'Nachtdienst',id:null},
- {d:'21.12.',w:'Mo',z:6,s:'nach der Nacht',id:null},
- {d:'22.12.',w:'Di',z:7,s:'frei',id:'full'},
- {d:'23.12.',w:'Mi',z:8,s:'frei',id:null}
+ {d:'24.12.',w:'Do',z:1,s:'Tagdienst',id:null},
+ {d:'25.12.',w:'Fr',z:2,s:'Nachtdienst',id:'full'},
+ {d:'26.12.',w:'Sa',z:3,s:'nach der Nacht',id:null,x:'Bouldern'},
+ {d:'27.12.',w:'So',z:4,s:'Tagdienst',id:null},
+ {d:'28.12.',w:'Mo',z:5,s:'Nachtdienst',id:null},
+ {d:'29.12.',w:'Di',z:6,s:'nach der Nacht',id:null},
+ {d:'30.12.',w:'Mi',z:7,s:'frei',id:null,x:'Planung'},
+ {d:'31.12.',w:'Do',z:8,s:'frei',id:null}
 ];
+const slrdl={id:'slrdl',ex:'slrdl',n:'Einbeiniges RDL',dose:'2 Sätze · 10–12 pro Seite · 8 kg',cues:['Kettlebell in der Hand gegenüber dem Standbein.','Po nach hinten schieben, das freie Bein geht gestreckt nach hinten, Hüfte bleibt waagerecht.','Kettlebell nah am Standbein. Stopp, wenn die Hüfte nicht mehr nach hinten geht: der Rest käme aus dem Rücken.']};
 const PLAN={
- push:{name:'Push',when:'Mi 16.12. · Tag 1 · Wache · ca. 40 min',note:'Erste Einheit: Übungen kennenlernen. Jede Wiederholung sauber, lieber langsamer als schneller.',steps:[
+ push:{name:'Push',when:'diese Woche nicht fest gelegt · Wache · ca. 40 min',note:'Fassung aus Woche 1. Overhead Press mit 16 kg starten, Push Ups waren zu leicht.',steps:[
   warmPush,
   {id:'dips',ex:'dips',n:'Dips',dose:'2 Sätze · 3–4 Wdh. Reserve',cues:['Oberkörper leicht nach vorn, Brust vor den Händen.','Runter, bis die Ellbogen etwa 90° haben, dann hochdrücken.','Schultern weg von den Ohren.']},
   {id:'ohp',ex:'ohp',n:'Goblet Overhead Press',dose:'2 Sätze · 10–15 Wdh. · leichte Kettlebell',cues:['Kettlebell an den Hörnern vor der Brust.','Po und Bauch fest, gerade über den Kopf drücken, oben Arme ganz strecken.','Kein Hohlkreuz, ruhiges Tempo.']},
   {id:'lizard',ex:'lizard',n:'Lizard Crawl',dose:'2 Sätze · je 30 s',cues:['Draufsicht: rechte Hand vor, linkes Knie seitlich hoch, dann gegengleich.','Brust und Hüfte bleiben tief, die Wirbelsäule dreht mit.','Langsam lernen, nächste Woche auf Zeit.']},
   {id:'legraise',ex:'legraise',n:'Leg Raises am Barren',dose:'2 Sätze · 8–12 Wdh.',cues:['Im Stütz auf dem Barren, Schultern unten.','Gestreckte Beine nach vorn hoch bis etwa waagerecht.','Langsam ab, nicht schwingen.']}
  ]},
- legs:{name:'Legs',when:'Fr 18.12. · Tag 3 · nach Gaga, falls die nicht zu intensiv war, sonst So 20.12. · ca. 45 min',note:'Zu Hause reicht die 8-kg-Kettlebell: beim RDL 3 s langsam runter. Danach Liquid Motion.',steps:[
+ legs:{name:'Legs',when:'diese Woche nicht fest gelegt · ca. 45 min',note:'Fassung aus Woche 1, RDL jetzt einbeinig. Air Squats sind unter deinem Stand: Pistol Squats oder Weste nehmen. Danach Liquid Motion.',steps:[
   {id:'warm',ex:'rope',n:'Aufwärmen',dose:'3–5 min',cues:['Seilspringen oder locker auf der Stelle hüpfen.','10 ruhige Kniebeugen ohne Druck.'],sets:0},
   {id:'squat',ex:'squat',n:'Air Squats',dose:'2 Sätze · 20–30 Wdh. · zügig',cues:['Tief runter, ohne zu erzwingen, Fersen bleiben am Boden.','Kräftig hoch, unten weich abfangen.','Arme vorn zum Ausbalancieren.']},
-  {id:'rdl',ex:'rdl',n:'Kettlebell RDL',dose:'2 Sätze · 12–15 Wdh.',cues:['Hüfte nach hinten schieben, nicht in die Knie sinken.','Rücken gerade, Kettlebell nah am Bein.','Runter bis zur Dehnung hinten im Oberschenkel, dann Hüfte vor.']},
+  slrdl,
   {id:'lunge',ex:'lunge',n:'Multi-Directional Lunge',dose:'2 Sätze · 3 Runden pro Seite',cues:['Eine Runde: rechts nach vorn, zur Seite, nach hinten, dann links.','Bild zeigt die seitliche Richtung: ein Bein beugt, das andere bleibt gestreckt.','Knie zeigt in Richtung Fußspitze.']},
   {id:'calf',ex:'calf',n:'Calf Raises',dose:'2 Sätze · 15–20 Wdh.',cues:['Ganz hoch auf die Fußballen, kurz halten, langsam ab.','Zu leicht: einbeinig oder auf einer Stufe.']}
  ],lm:true},
- pull:{name:'Pull',when:'Sa 19.12. · Tag 4 · Wache · ca. 40 min',note:'Du schaffst 9+ Klimmzüge: hier 5–6 sauber, Rest in Reserve. Abends Kizomba.',steps:[
+ pull:{name:'Pull',when:'diese Woche nicht fest gelegt · Wache · ca. 40 min',note:'Bouldern ersetzt Pull (Tauschregel 1). Du schaffst 9+ Klimmzüge: hier 5–6 sauber, Rest in Reserve.',steps:[
   {id:'warm',ex:'hang',n:'Aufwärmen',dose:'5 min',cues:['1 min Handgelenke wie bei Push.','2× 30 s Dead Hang: erst locker hängen, dann Schultern aktiv nach unten ziehen.','5 lockere Rows.'],sets:0},
   {id:'pullup',ex:'pullup',n:'Tactical Pull Ups',dose:'2 Sätze · 5–6 Wdh.',cues:['Daumen auf der Stange, nicht drumherum, wie beim Hochziehen an einer Mauer.','Körper leicht hohl, Beine etwas vor.','Brust zur Stange, kontrolliert runter bis fast gestreckt.']},
   {id:'row',ex:'row',n:'Bodyweight Row',dose:'2 Sätze · 10–15 Wdh.',cues:['Unter einer niedrigen Stange oder am Barren, Körper gerade wie ein Brett.','Brustbein zur Stange ziehen, Schulterblätter zusammen.','Je flacher der Körper, desto schwerer.']},
   {id:'pullover',ex:'pullover',n:'Kettlebell Pullover',dose:'2 Sätze · 10–12 Wdh. · leicht',cues:['Liegend auf einer Bank, Kettlebell mit gestreckten Armen über der Brust.','Langsam hinter den Kopf, nur so weit es angenehm ist.','Rippen unten halten, mit dem Rücken zurückziehen.']},
   {id:'curl',ex:'curl',n:'Goblet Curls',dose:'2 Sätze · 12–20 Wdh.',cues:['Kettlebell an den Hörnern, Ellbogen bleiben am Körper.','Hoch zur Brust, ab bis die Arme fast gestreckt sind.']}
  ]},
- full:{name:'Full Body',when:'Di 22.12. · Tag 7 · zu Hause, 8 kg · ca. 50 min',note:'Vormittags, vor oder nach Reflexion und Planung (10:00–10:30). Ohne Stange: Pull kam an Tag 4.',steps:[
-  {id:'warm',ex:'rope',n:'Aufwärmen',dose:'3–5 min',cues:['Seilspringen oder auf der Stelle hüpfen, Arme kreisen.'],sets:0},
-  {id:'pushup',ex:'pushup',n:'Push Ups',dose:'2 Sätze · 3–4 Wdh. Reserve',cues:['Körper ein Brett, Hände unter den Schultern.','Brust fast zum Boden, Ellbogen schräg nach hinten.']},
-  {id:'ohp',ex:'ohp',n:'Goblet Overhead Press',dose:'2 Sätze · 15–20 Wdh.',cues:['Wie an Tag 1, mit 8 kg mehr Wiederholungen.','Oben Arme ganz strecken.']},
-  {id:'swing',ex:'swing',n:'Kettlebell Swings',dose:'2 Sätze · 20 Wdh.',cues:['Die Kraft kommt aus der Hüfte, nicht aus den Armen.','Hüfte nach hinten, dann explosiv nach vorn: die Kettlebell schwingt bis Brusthöhe.','Keine Kniebeuge, Rücken gerade.']},
-  {id:'curl',ex:'curl',n:'Goblet Curls',dose:'2 Sätze · 15–20 Wdh.',cues:['Ellbogen am Körper, ruhig ab.']},
-  {id:'lunge',ex:'lunge',n:'Multi-Directional Lunge',dose:'2 Sätze · 3 Runden pro Seite',cues:['Vor, seitlich, zurück, dann das andere Bein.']},
-  {id:'hollow',ex:'hollow',n:'Hollow Body Hold',dose:'2 Sätze · 20–30 s',cues:['Rückenlage, unterer Rücken fest am Boden.','Arme und Beine gestreckt leicht anheben, Bauch fest.','Hohlkreuz kommt: Beine höher oder Knie beugen.']}
+ full:{name:'Full Body',when:'Fr 25.12. · Tag 2 · vor dem Nachtdienst · zu Hause, 8 kg + Weste · ca. 45 min',note:'Kein Zug und kaum Griff, weil morgen Bouldern. Test heute: Pistol Squats im ersten Satz.',steps:[
+  {id:'warm',ex:'rope',n:'Aufwärmen',dose:'5 min',cues:['2 min Seilspringen oder locker auf der Stelle hüpfen.','1 min Handgelenke: Vierfüßler, sanft vor und zurück wiegen.','Schulter-Check: Rücken an die Wand, Lendenwirbelsäule an die Wand, gestreckte Arme über den Kopf. Wie weit kommen die Daumen zur Wand?'],sets:0},
+  {id:'pistol',ex:'pistol',n:'Pistol Squat',dose:'Satz 1 = Test: saubere Wdh. pro Seite, bis die Technik bricht · Satz 2: 3–4 Wdh. Reserve',cues:['Auf einem Bein, das andere gestreckt nach vorn, Arme nach vorn.','Kontrolliert ganz runter, Ferse am Boden, Knie zeigt zur Fußspitze.','Test vorbei, wenn die Ferse hebt, das Knie nach innen knickt oder du dich abstützen musst.','Eintragen: Wdh. der schwächeren Seite, Unterschied in die Notiz.']},
+  {id:'pushv',ex:'pushup',n:'Push Ups mit Weste',dose:'2 Sätze · 3–4 Wdh. Reserve · Weste 10 kg',f:['Wdh','kg'],cues:['Ohne Weste gingen 30: mit 10 kg starten, zu leicht → 15 kg.','Körper ein Brett, Brust fast zum Boden.','Ellbogen schräg nach hinten, nicht seitlich weg.']},
+  {id:'pike',ex:'pike',n:'Pike Push Ups',dose:'2 Sätze · 3–4 Wdh. Reserve',cues:['Hüfte hoch wie ein umgedrehtes V, Hände schulterbreit.','Kopf kontrolliert vor die Hände Richtung Boden, dann hochdrücken.','Ersetzt die Overhead Press: 8 kg wären zu leicht. Vorstufe für den Handstand.']},
+  slrdl,
+  {id:'kbrot',ex:'kbrot',n:'KB-Rotation',dose:'2 Sätze · 10–12 pro Seite · 8 kg',cues:['Kettlebell mit beiden Händen neben der Hüfte, Knie leicht gebeugt.','Diagonal über die Schulter der Gegenseite, aus Beinen und Hüfte.','Hinterer Fuß dreht mit, Ferse nach außen. Rippen unten, kein Hohlkreuz.']},
+  {id:'hollow',ex:'hollow',n:'Hollow Body Hold',dose:'2 Sätze · 20–30 s',cues:['Unterer Rücken fest am Boden.','Arme gestreckt über den Kopf, so weit es ohne Hohlkreuz geht: trainiert genau deine Schulter-Lücke.','Hohlkreuz kommt: Arme oder Beine höher.']}
  ],lm:true}
 };
 
@@ -352,6 +366,7 @@ let LOG=ld('sm-log',{});            // ID -> Zeile, alle Sätze auf diesem Gerä
 let Q=ld('sm-q',{up:{},del:[]});     // noch nicht ans Sheet gesendet
 if(!Q.up)Q.up={};if(!Q.del)Q.del=[];
 const saveAll=()=>{st('sm-log',LOG);st('sm-q',Q)};
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const pad=n=>String(n).padStart(2,'0');
 const isoDay=()=>{const n=new Date();return n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate())};
 const hhmm=()=>{const n=new Date();return pad(n.getHours())+':'+pad(n.getMinutes())};
@@ -369,7 +384,7 @@ function today(){const n=new Date();return [n.getFullYear(),n.getMonth()+1,n.get
 function pickNext(){
   const [y,m,d]=today();
   for(const D of DAYS){const dd=+D.d.slice(0,2);if(!D.id)continue;if(y<2026||(y===2026&&(m<12||d<=dd)))return D}
-  return DAYS[0];
+  return DAYS.find(D=>D.id)||DAYS[0];
 }
 const rid=(w,sid,i)=>isoDay()+'|'+w+'|'+sid+'|'+i;
 function setRows(w,sid,name,fs){return [1,2].map(i=>{const id=rid(w,sid,i),r=LOG[id],last=name?lastOf(name,i):null;
@@ -428,12 +443,12 @@ document.addEventListener('change',e=>{const t=e.target,art=t.closest('article')
   if(t.matches('input[data-f]')){const el=t.closest('.setrow');if(LOG[el.dataset.id]){put(el);saveAll();flush()}return}
   if(t.matches('.xnote,.xname')){art.querySelectorAll('.setrow.done').forEach(put);saveAll();flush()}});
 let busy=false,lastErr='';
-function status(){const url=localStorage.getItem('sm-url'),n=Object.keys(Q.up).length+Q.del.length,s=$('sync');
+function status(){const url=lsGet('sm-url'),n=Object.keys(Q.up).length+Q.del.length,s=$('sync');
   s.className='sync';
   if(!url){s.textContent=`Google Sheet nicht verbunden${n?` · ${n} Einträge warten auf dem Handy`:''} · einrichten`;s.classList.add('warn');return}
   if(!n){s.textContent='Google Sheet: alles gesendet ✓';s.classList.add('ok');return}
   s.textContent=`Google Sheet: ${n} offen`+(!navigator.onLine?' · kein Netz, wird nachgeschickt':lastErr?' · Senden fehlgeschlagen, neuer Versuch läuft':' · wird gesendet');s.classList.add('warn')}
-async function flush(){status();const url=localStorage.getItem('sm-url');
+async function flush(){status();const url=lsGet('sm-url');
   if(!url||busy||!navigator.onLine||(!Object.keys(Q.up).length&&!Q.del.length))return;
   busy=true;const up=Object.assign({},Q.up),del=Q.del.slice();
   try{const res=await fetch(url,{method:'POST',body:JSON.stringify({rows:Object.values(up),del})});const j=await res.json();if(!j.ok)throw new Error(j.error||'Fehler');
@@ -443,10 +458,11 @@ async function flush(){status();const url=localStorage.getItem('sm-url');
   if(!lastErr&&(Object.keys(Q.up).length||Q.del.length))flush()}
 async function saveUrl(){const u=$('surl').value.trim(),t=$('stest');
   if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(u)){t.textContent='Die Adresse muss mit https://script.google.com/ beginnen und auf /exec enden.';return}
-  localStorage.setItem('sm-url',u);t.textContent='Teste …';
+  try{localStorage.setItem('sm-url',u)}catch(e){}t.textContent='Teste …';
   try{const j=await (await fetch(u)).json();t.textContent=j.ok?'Verbindung steht ✓':'Antwort ohne ok, Skript prüfen.'}catch(e){t.textContent='Keine Verbindung: '+e.message}
   flush()}
-$('surl').value=localStorage.getItem('sm-url')||'';
+if(!location.hostname.endsWith('github.io'))$('appnote').hidden=false;
+$('surl').value=lsGet('sm-url')||'';
 window.addEventListener('online',flush);
 setInterval(flush,30000);
 
