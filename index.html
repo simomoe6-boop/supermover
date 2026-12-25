@@ -348,13 +348,13 @@ const PLAN={
   {id:'pullover',ex:'pullover',n:'Kettlebell Pullover',dose:'2 Sätze · 10–12 Wdh. · leicht',cues:['Liegend auf einer Bank, Kettlebell mit gestreckten Armen über der Brust.','Langsam hinter den Kopf, nur so weit es angenehm ist.','Rippen unten halten, mit dem Rücken zurückziehen.']},
   {id:'curl',ex:'curl',n:'Goblet Curls',dose:'2 Sätze · 12–20 Wdh.',cues:['Kettlebell an den Hörnern, Ellbogen bleiben am Körper.','Hoch zur Brust, ab bis die Arme fast gestreckt sind.']}
  ]},
- full:{name:'Full Body',when:'Fr 25.12. · Tag 2 · vor dem Nachtdienst · zu Hause, 8 kg + Weste · ca. 45 min',note:'Kein Zug und kaum Griff, weil morgen Bouldern. Test heute: Pistol Squats im ersten Satz.',steps:[
+ full:{name:'Full Body',when:'Fr 25.12. · Tag 2 · Wache, vor dem Nachtdienst · ca. 45 min',note:'Kein Zug und kaum Griff, weil morgen Bouldern. Test heute: Pistol Squats im ersten Satz. Auf der Wache ohne Weste: Dips statt Push Ups.',steps:[
   {id:'warm',ex:'rope',n:'Aufwärmen',dose:'5 min',cues:['2 min Seilspringen oder locker auf der Stelle hüpfen.','1 min Handgelenke: Vierfüßler, sanft vor und zurück wiegen.','Schulter-Check: Rücken an die Wand, Lendenwirbelsäule an die Wand, gestreckte Arme über den Kopf. Wie weit kommen die Daumen zur Wand?'],sets:0},
   {id:'pistol',ex:'pistol',n:'Pistol Squat',dose:'Satz 1 = Test: saubere Wdh. pro Seite, bis die Technik bricht · Satz 2: 3–4 Wdh. Reserve',cues:['Auf einem Bein, das andere gestreckt nach vorn, Arme nach vorn.','Kontrolliert ganz runter, Ferse am Boden, Knie zeigt zur Fußspitze.','Test vorbei, wenn die Ferse hebt, das Knie nach innen knickt oder du dich abstützen musst.','Eintragen: Wdh. der schwächeren Seite, Unterschied in die Notiz.']},
-  {id:'pushv',ex:'pushup',n:'Push Ups mit Weste',dose:'2 Sätze · 3–4 Wdh. Reserve · Weste 10 kg',f:['Wdh','kg'],cues:['Ohne Weste gingen 30: mit 10 kg starten, zu leicht → 15 kg.','Körper ein Brett, Brust fast zum Boden.','Ellbogen schräg nach hinten, nicht seitlich weg.']},
+  {id:'dips',ex:'dips',n:'Dips',dose:'2 Sätze · 3–4 Wdh. Reserve',cues:['Letzte Woche 15 und 12.','Oberkörper leicht nach vorn, runter bis etwa 90° im Ellbogen.','Schultern weg von den Ohren.']},
   {id:'pike',ex:'pike',n:'Pike Push Ups',dose:'2 Sätze · 3–4 Wdh. Reserve',cues:['Hüfte hoch wie ein umgedrehtes V, Hände schulterbreit.','Kopf kontrolliert vor die Hände Richtung Boden, dann hochdrücken.','Ersetzt die Overhead Press: 8 kg wären zu leicht. Vorstufe für den Handstand.']},
-  slrdl,
-  {id:'kbrot',ex:'kbrot',n:'KB-Rotation',dose:'2 Sätze · 10–12 pro Seite · 8 kg',cues:['Kettlebell mit beiden Händen neben der Hüfte, Knie leicht gebeugt.','Diagonal über die Schulter der Gegenseite, aus Beinen und Hüfte.','Hinterer Fuß dreht mit, Ferse nach außen. Rippen unten, kein Hohlkreuz.']},
+  Object.assign({},slrdl,{dose:'2 Sätze · 10–12 pro Seite · 12 kg, im 2. Satz 16 kg, wenn der Rücken ruhig bleibt'}),
+  {id:'kbrot',ex:'kbrot',n:'KB-Rotation',dose:'2 Sätze · 10–12 pro Seite · 12 kg, sonst 8',cues:['Kettlebell mit beiden Händen neben der Hüfte, Knie leicht gebeugt.','Diagonal über die Schulter der Gegenseite, aus Beinen und Hüfte.','Hinterer Fuß dreht mit, Ferse nach außen. Rippen unten, kein Hohlkreuz.']},
   {id:'hollow',ex:'hollow',n:'Hollow Body Hold',dose:'2 Sätze · 20–30 s',cues:['Unterer Rücken fest am Boden.','Arme gestreckt über den Kopf, so weit es ohne Hohlkreuz geht: trainiert genau deine Schulter-Lücke.','Hohlkreuz kommt: Arme oder Beine höher.']}
  ],lm:true}
 };
